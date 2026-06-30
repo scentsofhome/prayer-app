@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Prayer Rule</title>
+  <meta name="description" content="A contemplative Orthodox prayer rule PWA with guided prayer, offline access, search, favorites, and a premium app-like interface." />
+  <meta name="theme-color" content="#17110f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <div class="ambient-field" aria-hidden="true">
+    <div class="aura aura-one"></div>
+    <div class="aura aura-two"></div>
+    <div class="aura aura-three"></div>
+  </div>
+
+  <main class="app-frame" id="app-frame">
+    <section class="screen" id="screen" aria-live="polite">
+      <div class="loading-panel">
+        <div class="loading-orb"></div>
+        <p>Preparing your prayer rule…</p>
+      </div>
+    </section>
+
+    <nav class="bottom-dock" id="bottom-dock" aria-label="Primary navigation">
+      <button class="dock-item active" type="button" data-nav="home"><span>⌂</span><em>Home</em></button>
+      <button class="dock-item" type="button" data-nav="rule"><span>✠</span><em>Rule</em></button>
+      <button class="dock-item" type="button" data-nav="library"><span>◇</span><em>Library</em></button>
+      <button class="dock-item" type="button" data-nav="search"><span>⌕</span><em>Search</em></button>
+      <button class="dock-item" type="button" data-nav="settings"><span>⚙</span><em>Settings</em></button>
+    </nav>
+  </main>
+
+  <aside class="sheet" id="quick-sheet" aria-hidden="true" aria-label="Quick prayers">
+    <button class="sheet-backdrop" type="button" data-close-sheet></button>
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="micro-label">Quick Prayers</p>
+          <h2>Open a prayer</h2>
+        </div>
+        <button class="round-control" type="button" data-close-sheet aria-label="Close quick prayers">×</button>
+      </div>
+      <div class="quick-list" id="quick-list"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="src/app.js" defer></script>
+</body>
+</html>
